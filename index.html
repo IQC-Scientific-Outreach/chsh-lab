@@ -286,6 +286,7 @@
   /* ---- Alice & Bob perspective animation ---- */
   .persp-details{ margin-top: 14px; }
   .persp{ overflow-x:auto; padding: 0 14px; }
+  .persp:focus-visible{ outline: 3px solid #1a5fb4; outline-offset: 2px; }
   .persp-inner{ position:relative; min-width: 640px; padding: 6px 0 16px; }
   .persp-grid{ display:grid; grid-template-columns: 1fr 170px 1fr; gap: 14px; align-items:start; }
   .persp-col{ display:flex; flex-direction:column; align-items:center; gap: 10px; }
@@ -565,7 +566,7 @@
         <div class="sim-log" id="chsh-log" aria-live="polite"><span class="note">Press Run to start the referee, or +100 rounds to gather statistics instantly.</span></div>
         <details class="math-trace-details persp-details" id="persp-details" open>
           <summary class="math-trace-summary">Alice and Bob's perspective</summary>
-          <div class="persp">
+          <div class="persp" tabindex="0" role="region" aria-label="Alice and Bob's perspective (scrolls sideways on narrow screens)">
             <div class="persp-inner" id="persp-inner">
               <div class="persp-grid">
                 <div class="persp-col alice">
@@ -1612,6 +1613,16 @@
   updateChrome();
   renderChsh();
 })();
+</script>
+<style>.a11y-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<script>
+/* Accessibility: tell screen-reader users when a link opens in a new tab (UW accessible-content guidance; WCAG 3.2.5). */
+document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+  var lbl = a.getAttribute('aria-label');
+  if (/new (tab|window)/i.test(a.textContent + ' ' + (lbl || ''))) return;
+  if (lbl) { a.setAttribute('aria-label', lbl + ' (opens in a new tab)'); return; }
+  var s = document.createElement('span'); s.className = 'a11y-sr-only'; s.textContent = ' (opens in a new tab)'; a.appendChild(s);
+});
 </script>
 </body>
 </html>
